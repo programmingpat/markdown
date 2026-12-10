@@ -3,14 +3,12 @@
   <input type="checkbox" id="sidebar-toggle" class="sidebar__toggle" aria-label="Show tutorial pages">
   <label for="sidebar-toggle" class="sidebar__toggle-label">
     <span class="sidebar__toggle-text">
-      <span class="sidebar__toggle-heading">Tutorial</span>
       <span class="sidebar__toggle-current">{{ page.title }}</span>
     </span>
     <span class="sidebar__toggle-icon" aria-hidden="true"></span>
   </label>
 
   <nav class="sidebar__nav">
-    <h3 class="sidebar__title">Tutorial</h3>
     <ul class="sidebar__list">
       {% for link in site.data.settings.navigation.sidebar_links %}
       <li class="sidebar__list__item">
