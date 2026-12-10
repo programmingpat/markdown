@@ -3,7 +3,7 @@ basic_settings:
   favicon_image: 
 
 header_settings:
-  logo_image: /images/personal_logo.png
+  logo_image: /images/personal_logo_250x150.png
   logo_width: 200
 
 menu_settings:
