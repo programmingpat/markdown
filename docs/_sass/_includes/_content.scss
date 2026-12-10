@@ -13,6 +13,7 @@
 
 .single {
 	display: flex;
+	flex-direction: column;   // mobile: sidebar dropdown stacked above content
 	margin-top: 0;
 	padding-bottom: 40px;
 	background: $background-alt-color;
@@ -24,23 +25,44 @@
 	}
 
 	.single__content {
-		@include mq(tabletp) {
-			margin-left: auto;
-		}
-		@include mq(tabletl) {
-			margin-right: calc((100% - 50%) / 8);
-		}
-		@include mq(laptop) {
-			margin-left: 0;
-		}
+		flex: 1 1 auto;
+	}
+
+	// Sidebar now sits above the content and takes the hero overlap
+	.single-post {
+		margin-top: 0;
 	}
 
 	@include mq(tabletp) {
+		flex-direction: row;      // tablet and up: sidebar beside content
+		align-items: flex-start;
 		padding-bottom: 60px;
+
+		// Equal gutter on both sides of the content column.
+		// Overrides the theme's .wrap (80px right / 0 left) so it's symmetrical.
+		.wrap.single__content {
+			margin: 0;
+			max-width: none;
+			padding-right: 24px;
+		}
+
+		.single-post {
+			margin-top: -60px;
+		}
+	}
+
+	@include mq(tabletl) {
+		.wrap.single__content {
+			padding-right: 40px;
+		}
 	}
 
 	@include mq(laptop) {
 		padding-bottom: 80px;
+
+		.wrap.single__content {
+			padding-right: 60px;
+		}
 	}
 }
 

@@ -4,24 +4,131 @@
 
 // - - - - - - - - - - - - - - - - - -
 
+// Mobile first: the sidebar sits above the content as a tap-to-open dropdown.
+// From tabletp (768px) up it becomes a sticky column beside the content,
+// and its width scales with the screen up to $sidewidth.
 
 .sidebar {
-  width: $sidewidth;
-  flex-shrink: 0;
-  display: none;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: relative;
+  z-index: 5;
+  width: 100%;                // full width above the content on mobile
+  margin: -40px auto 20px;    // overlaps the hero like .single-post does
+  background: $background-color;
+  @include box-shadow(0, 6px, 16px, rgba(0,0,0,0.05));
 
-  @include mq(tabletl) {
-    display: block;
-    height: 48vh;
-    width: $sidewidth;
+  @include mq(tabletp) {
+    flex: 0 0 22%;             // sidebar takes 22% of the row; content flexes into the rest
+    align-self: flex-start;
+    position: sticky;
+    top: 0;
+    width: auto;
+    max-width: $sidewidth;     // sidebar_width in settings.yml acts as the ceiling
+    max-height: 100vh;
+    overflow-y: auto;
+    margin: 0;
+    background: transparent;
+    @include box-shadow(0, 0, 0, transparent);
   }
+}
 
+
+// - - - - - - - - - - Dropdown toggle (mobile only)
+
+// Visually hidden but still focusable for keyboard users
+.sidebar__toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  opacity: 0;
+}
+
+.sidebar__toggle-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  @include mq(tabletp) {
+    display: none;
+  }
+}
+
+.sidebar__toggle:focus-visible + .sidebar__toggle-label {
+  outline: 2px solid $accent-color;
+  outline-offset: -2px;
+}
+
+.sidebar__toggle-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar__toggle-heading {
+  font-size: 12px;
+  font-weight: $bold-weight;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-light-color;
+}
+
+.sidebar__toggle-current {
+  font-size: $p-small;
+  font-weight: $bold-weight;
+  color: $text-dark-color;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Chevron
+.sidebar__toggle-icon {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-right: 2px solid $text-dark-color;
+  border-bottom: 2px solid $text-dark-color;
+  @include rotate(45);
+  @include transition(transform 0.25s ease, margin 0.25s ease);
+}
+
+.sidebar__toggle:checked + .sidebar__toggle-label .sidebar__toggle-icon {
+  margin-top: 4px;
+  @include rotate(-135);
+}
+
+
+// - - - - - - - - - - Nav
+
+.sidebar__nav {
+  // Collapsed by default on mobile
+  max-height: 0;
+  overflow: hidden;
+  @include transition(max-height 0.3s ease);
+
+  @include mq(tabletp) {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.sidebar__toggle:checked ~ .sidebar__nav {
+  max-height: 600px;
+  border-top: 1px solid $border-color;
 }
 
 .sidebar__title {
+  display: none;   // the toggle label shows the title on mobile
   text-align: center;
   font-size: $h3-small;
   font-weight: $h3-weight;
@@ -32,6 +139,7 @@
   padding-top: 12px;
 
   @include mq(tabletp) {
+    display: block;
     font-size: $h3-medium;
   }
 
@@ -43,20 +151,32 @@
 .sidebar__list {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 8px 0 12px;
+
+  @include mq(tabletp) {
+    padding: 0;
+  }
 }
 
 .sidebar__list__item {
-  text-align: center;
+  text-align: left;
 
   & + & {
-    margin-top: 8px;
+    margin-top: 2px;
+
+    @include mq(tabletp) {
+      margin-top: 8px;
+    }
+  }
+
+  @include mq(tabletp) {
+    text-align: center;
   }
 }
 
 .sidebar__link {
   display: block;
-  padding: 6px 12px;
+  padding: 12px 20px;        // comfortable tap target on mobile
   font-size: $p-small;
   font-weight: $p-weight;
   letter-spacing: $p-spacing;
