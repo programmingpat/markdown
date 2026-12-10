@@ -11,9 +11,10 @@
 	}
 }
 
-// Pages with the sidebar: line the hero title up with the text inside
-// .single-post, which sits after the sidebar column (22% of the row,
-// capped at $sidewidth) plus the post's own padding at each breakpoint.
+// Pages with the sidebar: line the hero title up with the left edge of the
+// white .single-post card, which sits right after the sidebar column
+// (22% of the row, capped at $sidewidth). The right padding matches the
+// gutter on the right of the card.
 .hero.hero--with-sidebar .wrap {
 	width: 100%;
 	max-width: none;
@@ -21,20 +22,20 @@
 	padding: 0 20px;
 
 	@include mq(tabletp) {
-		padding: 0 64px 0 calc(22% + 40px);
+		padding: 0 24px 0 22%;
 	}
 
 	@include mq(tabletl) {
-		padding: 0 100px 0 calc(22% + 60px);
+		padding-right: 40px;
 	}
 
 	@include mq(laptop) {
-		padding: 0 140px 0 calc(22% + 80px);
+		padding-right: 60px;
 	}
 
 	// Past this width the sidebar stops growing (22% of the row == $sidewidth)
 	@media only screen and (min-width: $sidewidth * 4.546) {
-		padding-left: $sidewidth + 80px;
+		padding-left: $sidewidth;
 	}
 }
 
