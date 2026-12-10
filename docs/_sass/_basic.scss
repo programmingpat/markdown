@@ -366,23 +366,27 @@ section {
 	}
 }
 
+// Fluid container: a percentage of the screen at every size,
+// with one ceiling so lines don't get too long on very wide monitors.
 .wrap {
 	position: relative;
 	margin: 0 auto;
-	padding: 0 20px;
-	max-width: 500px;
+	width: 100%;
+	max-width: 1100px;
+	padding: 0 0 0 0;
 
 	@include mq(tabletp) {
-		padding: 0;
-		max-width: 680px;
+		padding: 0 80px 0 0;
+		width: 88%;
 	}
 
 	@include mq(tabletl) {
-		max-width: 900px;
+		padding: 0 80px 0 0;
 	}
 
 	@include mq(laptop) {
-		max-width: 1100px;
+		width: 90%;
+		padding: 0;
 	}
 }
 
