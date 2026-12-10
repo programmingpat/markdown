@@ -1,0 +1,126 @@
+// - - - - - - - - - - - - - - - - - -
+
+// Theme toggle + dark ("Homebrew") theme tweaks
+
+// - - - - - - - - - - - - - - - - - -
+
+
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Toggle
+
+.theme-toggle {
+	display: flex;
+	align-items: baseline;
+	padding: 10px 0;
+	border: 0;
+	background: transparent;
+	font-family: inherit;
+	line-height: inherit;
+	font-size: $menu-small;
+	font-weight: $menu-weight;
+	letter-spacing: $menu-spacing;
+	color: $text-dark-color;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		color: $accent-color;
+	}
+
+	@include mq(tabletl) {
+		padding: 0 0 8px;
+		font-size: $menu-medium;
+	}
+
+	@include mq(laptop) {
+		font-size: $menu-large;
+	}
+}
+
+.theme-toggle__icon {
+	align-self: center;
+	width: 1em;
+	height: 1em;
+	margin-right: 6px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+// The button offers the theme you'd switch TO: a moon in light mode,
+// a sun in dark mode.
+.theme-toggle__icon--light,
+.theme-toggle__label--light {
+	display: none;
+}
+
+[data-theme="dark"] {
+
+	.theme-toggle__icon--dark,
+	.theme-toggle__label--dark {
+		display: none;
+	}
+
+	.theme-toggle__icon--light {
+		display: inline-block;
+	}
+
+	.theme-toggle__label--light {
+		display: inline;
+	}
+}
+
+
+
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Dark theme
+
+[data-theme="dark"] {
+
+	// The logo is black line art on white: invert it and tint it green
+	.header__logo__img {
+		filter: invert(1) sepia(1) saturate(6) hue-rotate(65deg) brightness(1.1);
+	}
+
+	// Image zoom overlay
+	.fluidbox__overlay {
+		background-color: rgba(0, 0, 0, 0.9);
+	}
+
+	// Terminal-style code blocks
+	.highlight,
+	code,
+	pre {
+		background: $background-alt-color;
+		color: $text-dark-color;
+	}
+
+	.highlight .hll { background-color: #1a331a; }
+	.highlight .cs { background-color: transparent; }
+
+	// Monochrome terminal syntax colors: the light theme's navy/purple tokens
+	// are unreadable on black, and this site is mostly code samples
+	.highlight span {
+		color: inherit;
+		background-color: transparent;
+	}
+
+	.highlight {
+		.gh, .gu, .gs, .k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .nb, .bp {
+			color: $accent-color;
+		}
+
+		.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss, .dl, .na, .nl, .nv, .m, .mi, .mf, .mh, .mo, .il {
+			color: $text-medium-color;
+		}
+
+		.c, .c1, .cm, .ch, .cp, .cpf, .cs, .go {
+			color: $text-light-color;
+		}
+
+		.err, .gr, .gd {
+			color: $error-color;
+		}
+	}
+}

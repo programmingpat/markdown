@@ -39,6 +39,20 @@
 	{{ site.data.settings.font_settings.font_embed }}
 	{% endif %}
 
+	<!-- Theme: apply the saved light/dark choice before the page paints.
+	     Uses the same "theme" key as programmingpat.com, so the choice carries
+	     across both sites (they share the programmingpat.com origin). -->
+	<script>
+		(function () {
+			var theme;
+			try { theme = localStorage.getItem('theme'); } catch (e) {}
+			if (theme !== 'dark' && theme !== 'light') {
+				theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			}
+			document.documentElement.setAttribute('data-theme', theme);
+		})();
+	</script>
+
 	<!-- Styles -->
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
@@ -98,6 +112,7 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 	<script src="{{ '/js/plugins-min.js' | relative_url }}"></script>
 	<script src="{{ '/js/personal-min.js' | relative_url }}"></script>
+	<script src="{{ '/js/theme-toggle.js' | relative_url }}"></script>
 
 	{% if site.data.settings.advanced_settings.footer_js %}
 	<!-- Extra Footer JS Code -->

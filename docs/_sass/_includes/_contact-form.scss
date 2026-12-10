@@ -89,16 +89,16 @@
 }
 
 ::-webkit-input-placeholder {
-	color: lighten($text-light-color,15%);
+	color: var(--placeholder-color);
 }
 ::-moz-placeholder {
-	color: lighten($text-light-color,15%);
+	color: var(--placeholder-color);
 }
 :-ms-input-placeholder {
-	color: lighten($text-light-color,15%);
+	color: var(--placeholder-color);
 }
 :-moz-placeholder {
-	color: lighten($text-light-color,15%);
+	color: var(--placeholder-color);
 }
 
 .contact-form__textarea {
