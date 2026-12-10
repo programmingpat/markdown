@@ -222,8 +222,8 @@ a {
 	}
 
 	&:hover {
-		background: adjust-hue($accent-color,15%);
-		border-color: adjust-hue($accent-color,15%);
+		background: var(--accent-hover-color);
+		border-color: var(--accent-hover-color);
 		color: $background-color;
 	}
 
@@ -335,7 +335,7 @@ body.loading {
 	svg {
 		width: 100%;
 		height: 100%;
-		fill: rgba($text-dark-color,0.2);
+		fill: var(--loader-color);
 	}
 }
 

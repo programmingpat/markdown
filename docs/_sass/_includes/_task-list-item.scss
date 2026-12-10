@@ -49,7 +49,7 @@ li.task-list-item::after {
   top: 0.45em;
   width: 0.35em;
   height: 0.6em;
-  border: solid white;
+  border: solid $background-color;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
   transition: transform 0.2s ease-in-out;

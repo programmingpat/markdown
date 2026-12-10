@@ -14,20 +14,81 @@
 
 // Colors
 
-$background-color: {{ site.data.settings.color_settings.background_color }};
-$background-alt-color: {{ site.data.settings.color_settings.background_alt_color }};
-$border-color: {{ site.data.settings.color_settings.border_color }};
+// The light theme comes from _data/settings.yml. The dark theme is the classic
+// Homebrew terminal look: black background with green text. Both are exposed
+// as CSS custom properties so the nav toggle can swap them at runtime by
+// setting data-theme="dark" on the <html> element. Keep these in sync with
+// programmingpat.github.io (css/style.scss) so both sites look the same.
 
-$text-dark-color: {{ site.data.settings.color_settings.text_dark_color }};
-$text-medium-color: {{ site.data.settings.color_settings.text_medium_color }};
-$text-light-color: {{ site.data.settings.color_settings.text_light_color }};
+$light-background-color: {{ site.data.settings.color_settings.background_color }};
+$light-background-alt-color: {{ site.data.settings.color_settings.background_alt_color }};
+$light-border-color: {{ site.data.settings.color_settings.border_color }};
+$light-text-dark-color: {{ site.data.settings.color_settings.text_dark_color }};
+$light-text-medium-color: {{ site.data.settings.color_settings.text_medium_color }};
+$light-text-light-color: {{ site.data.settings.color_settings.text_light_color }};
+$light-accent-color: {{ site.data.settings.color_settings.accent_color }};
+$light-hero-background-color: {{ site.data.settings.color_settings.hero_background_color }};
+$light-hero-text-color: {{ site.data.settings.color_settings.hero_text_color }};
+$light-error-color: {{ site.data.settings.color_settings.error_color }};
 
-$accent-color: {{ site.data.settings.color_settings.accent_color }};
+$dark-background-color: #000000;
+$dark-background-alt-color: #0b140b;
+$dark-border-color: #1d4d1d;
+$dark-text-dark-color: #28fe14;
+$dark-text-medium-color: #21c912;
+$dark-text-light-color: #18940d;
+$dark-accent-color: #9dff8f;
+$dark-hero-background-color: #000000;
+$dark-hero-text-color: #28fe14;
+$dark-error-color: #ff5f56;
 
-$hero-background-color: {{ site.data.settings.color_settings.hero_background_color }};
-$hero-text-color: {{ site.data.settings.color_settings.hero_text_color }};
+// Overlay opacity is needed by the hero overlay colors below
+$overlay-opacity: {{ site.data.settings.hero_settings.overlay_opacity }};
 
-$error-color: {{ site.data.settings.color_settings.error_color }};
+@mixin theme-colors($bg, $bg-alt, $border, $text-dark, $text-medium, $text-light, $accent, $hero-bg, $hero-text, $error) {
+	--background-color: #{$bg};
+	--background-alt-color: #{$bg-alt};
+	--border-color: #{$border};
+	--text-dark-color: #{$text-dark};
+	--text-medium-color: #{$text-medium};
+	--text-light-color: #{$text-light};
+	--accent-color: #{$accent};
+	--hero-background-color: #{$hero-bg};
+	--hero-text-color: #{$hero-text};
+	--error-color: #{$error};
+
+	// Translucent variants (Sass color functions can't read CSS variables)
+	--menu-overlay-color: #{rgba($bg, 0.95)};
+	--loader-color: #{rgba($text-dark, 0.2)};
+	--placeholder-color: #{if(lightness($bg) > 50%, lighten($text-light, 15%), $text-light)};
+	--accent-hover-color: #{adjust-hue($accent, 15%)};
+	--hero-text-soft-color: #{rgba($hero-text, 0.8)};
+	--hero-overlay-color: #{rgba($hero-bg, $overlay-opacity)};
+}
+
+:root {
+	@include theme-colors($light-background-color, $light-background-alt-color, $light-border-color, $light-text-dark-color, $light-text-medium-color, $light-text-light-color, $light-accent-color, $light-hero-background-color, $light-hero-text-color, $light-error-color);
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	@include theme-colors($dark-background-color, $dark-background-alt-color, $dark-border-color, $dark-text-dark-color, $dark-text-medium-color, $dark-text-light-color, $dark-accent-color, $dark-hero-background-color, $dark-hero-text-color, $dark-error-color);
+}
+
+$background-color: var(--background-color);
+$background-alt-color: var(--background-alt-color);
+$border-color: var(--border-color);
+
+$text-dark-color: var(--text-dark-color);
+$text-medium-color: var(--text-medium-color);
+$text-light-color: var(--text-light-color);
+
+$accent-color: var(--accent-color);
+
+$hero-background-color: var(--hero-background-color);
+$hero-text-color: var(--hero-text-color);
+
+$error-color: var(--error-color);
 
 
 // Fonts
@@ -119,7 +180,6 @@ $footer-logo-width: {{ site.data.settings.footer_settings.logo_width }}px;
 
 
 // Post details
-$overlay-opacity: {{ site.data.settings.hero_settings.overlay_opacity }};
 $grid-spacing: {{ site.data.settings.post_settings.grid_spacing }}px;
 
 
@@ -152,3 +212,4 @@ $sidewidth: {{ site.data.settings.sidebar_settings.sidebar_width }}px;
 @import "_includes/_gallery";
 @import "_includes/_syntax";
 @import "_includes/_contact-form";
+@import "_includes/_theme-toggle";
