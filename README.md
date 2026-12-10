@@ -18,4 +18,4 @@ $ bundle exec jekyll serve # Start the Jekyll server
 
 ## Help
 
-Submit an [issue](https://github.com/pmcavoy89/markdown/issues).
+Submit an [issue or suggestion](https://github.com/pmcavoy89/markdown/issues)!
