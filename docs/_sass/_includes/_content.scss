@@ -11,6 +11,34 @@
 	}
 }
 
+// Pages with the sidebar: line the hero title up with the left edge of the
+// white .single-post card, which sits right after the sidebar column
+// (22% of the row, capped at $sidewidth). The right padding matches the
+// gutter on the right of the card.
+.hero.hero--with-sidebar .wrap {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0 20px;
+
+	@include mq(tabletp) {
+		padding: 0 24px 0 22%;
+	}
+
+	@include mq(tabletl) {
+		padding-right: 40px;
+	}
+
+	@include mq(laptop) {
+		padding-right: 60px;
+	}
+
+	// Past this width the sidebar stops growing (22% of the row == $sidewidth)
+	@media only screen and (min-width: $sidewidth * 4.546) {
+		padding-left: $sidewidth;
+	}
+}
+
 .single {
 	display: flex;
 	flex-direction: column;   // mobile: sidebar dropdown stacked above content
