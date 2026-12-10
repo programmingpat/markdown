@@ -11,6 +11,33 @@
 	}
 }
 
+// Pages with the sidebar: line the hero title up with the text inside
+// .single-post, which sits after the sidebar column (22% of the row,
+// capped at $sidewidth) plus the post's own padding at each breakpoint.
+.hero.hero--with-sidebar .wrap {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0 20px;
+
+	@include mq(tabletp) {
+		padding: 0 64px 0 calc(22% + 40px);
+	}
+
+	@include mq(tabletl) {
+		padding: 0 100px 0 calc(22% + 60px);
+	}
+
+	@include mq(laptop) {
+		padding: 0 140px 0 calc(22% + 80px);
+	}
+
+	// Past this width the sidebar stops growing (22% of the row == $sidewidth)
+	@media only screen and (min-width: $sidewidth * 4.546) {
+		padding-left: $sidewidth + 80px;
+	}
+}
+
 .single {
 	display: flex;
 	flex-direction: column;   // mobile: sidebar dropdown stacked above content
