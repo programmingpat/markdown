@@ -7,9 +7,16 @@ featured_image: /images/markdown.jpg
 
 ## Goal
 
-Is to create a short story, about a page long, made in Markdown.
+Was to create a short story, about a page long, made in Markdown.
 
 This will allow us to learn the basic syntax, features, and styling of the document. Learning Markdown is an easy first step to creating a simple website to finally create that novel, portfolio, or blog you always wanted to share.
+
+### Inside the `.md`
+
+This file contains syntax that signifies different pages of a website page, such as; titles (`#`), emphasis, and links to websites. Reading through the
+
+1. Raw Markdown file of the [sample.md](./sample.md)
+1. [Cheat Sheet](./cheat-sheet.md) will allow you to discover what characters enable the medium you want to use to share your fun story.
 
 ## Getting Started
 
